@@ -21,6 +21,17 @@ body {
   margin-bottom: 60px;
 }
 
+.map-section {
+  margin-top: 1.5rem;
+}
+
+.google-map {
+  width: 100%;
+  min-height: 420px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;

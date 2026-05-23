@@ -65,7 +65,11 @@ namespace DotNetStarterProject.Controllers
                 }
             }
 
-            return View(sampleItems);
+            return View(new HomeIndexViewModel
+            {
+                SampleItems = sampleItems,
+                GoogleMapsApiKey = _configuration["GoogleMaps:ApiKey"] ?? string.Empty
+            });
         }
 
         [Authorize]
