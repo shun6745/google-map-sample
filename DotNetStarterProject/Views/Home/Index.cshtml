@@ -1,13 +1,29 @@
-﻿@model IReadOnlyList<SampleItem>
+﻿@model HomeIndexViewModel
 
 @{
     ViewData["Title"] = "Home Page";
+    var hasGoogleMapsApiKey = !string.IsNullOrWhiteSpace(Model.GoogleMapsApiKey);
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="map-section">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-3">
+        <div>
+            <h1 class="h3 mb-1">Google Map</h1>
+            <p class="text-muted mb-0">東京駅周辺を表示しています。</p>
+        </div>
+    </div>
+
+    @if (hasGoogleMapsApiKey)
+    {
+        <div id="map" class="google-map" aria-label="Google Map"></div>
+    }
+    else
+    {
+        <div class="alert alert-warning" role="alert">
+            Google Maps API キーが未設定です。appsettings.Local.json の GoogleMaps:ApiKey に設定してください。
+        </div>
+    }
+</section>
 
 <section class="mt-5">
     <h2>Sample Items</h2>
@@ -22,7 +38,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var item in Model)
+            @foreach (var item in Model.SampleItems)
             {
                 <tr>
                     <td>@item.Id</td>
@@ -34,3 +50,27 @@
         </tbody>
     </table>
 </section>
+
+@if (hasGoogleMapsApiKey)
+{
+    @section Scripts {
+        <script>
+            window.initMap = function () {
+                const tokyoStation = { lat: 35.681236, lng: 139.767125 };
+                const map = new google.maps.Map(document.getElementById("map"), {
+                    center: tokyoStation,
+                    zoom: 15,
+                    mapTypeControl: false,
+                    streetViewControl: false
+                });
+
+                new google.maps.Marker({
+                    position: tokyoStation,
+                    map,
+                    title: "東京駅"
+                });
+            };
+        </script>
+        <script src="https://maps.googleapis.com/maps/api/js?key=@Model.GoogleMapsApiKey&callback=initMap" async defer></script>
+    }
+}
